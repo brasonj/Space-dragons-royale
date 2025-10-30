@@ -1,0 +1,37 @@
+
+:root{
+  --bg1:#0b0812; --bg2:#1b0f2a; --accent:#ffd36b; --card-bg:#382244;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+.screen{width:100%;max-width:980px;padding:18px;display:none;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+.title{font-size:34px;font-weight:800;letter-spacing:1px;text-align:center;margin-top:28px;text-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.subtitle{font-size:14px;color:#cfc7df;margin-top:6px}
+.menu-buttons{display:flex;gap:12px;margin-top:18px}
+button{background:var(--accent);color:#0b0b0b;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+.credits{margin-top:18px;color:#d7c6ff;font-size:12px;opacity:0.9}
+
+#game header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;padding:0 4px}
+#canvas-wrap{position:relative;width:100%;max-width:960px;border-radius:12px;overflow:hidden;border:3px solid rgba(255,255,255,0.04)}
+canvas{display:block;width:100%;height:auto}
+#board{position:relative;z-index:2;background:transparent;display:block}
+#bg-canvas{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+#fx{position:absolute;left:0;top:0;z-index:3;pointer-events:none;mix-blend-mode:screen}
+
+#hud{display:flex;align-items:center;justify-content:space-between;margin-top:8px;width:100%}
+#cards{display:flex;gap:8px;overflow:auto;padding:8px 2px}
+.card{width:120px;height:80px;border-radius:10px;background:linear-gradient(180deg,#46304a,#352335);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid rgba(255,255,255,0.04);min-width:120px;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+.card.disabled{opacity:0.45;pointer-events:none}
+.card.selected{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,0.6)}
+.coin{font-weight:800;font-size:16px;color:var(--accent);margin-top:6px}
+
+.hidden{display:none}
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:50}
+.modal-content{background:linear-gradient(180deg,#11061a,#26102a);padding:16px;border-radius:12px;border:2px solid rgba(255,211,107,0.12);width:90%;max-width:720px;color:#fff}
+
+#message{position:fixed;left:50%;top:12%;transform:translateX(-50%);background:rgba(0,0,0,0.6);padding:18px;border-radius:10px;border:2px solid var(--accent);font-size:18px;z-index:60}
+@media (max-width:600px){
+  .title{font-size:22px}
+  .card{min-width:98px;width:98px;height:64px}
+}

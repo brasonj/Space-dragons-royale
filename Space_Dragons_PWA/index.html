@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Space Dragons Royale</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0812">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('sw.js').catch(function(err){ console.log('SW failed:', err); });
+      });
+    }
+  </script>
+
+</head>
+<body>
+  <div id="menu" class="screen active">
+    <div class="title">Space Dragons Royale</div>
+    <div class="subtitle">Cartoon‑fantasy lane battle</div>
+    <div class="menu-buttons">
+      <button id="playBtn">Play</button>
+      <button id="shopBtn">Shop</button>
+      <button id="helpBtn">Help</button>
+    </div>
+    <div class="credits">Made by BJ</div>
+  </div>
+
+  <div id="game" class="screen">
+    <header>
+      <div class="left-info">Elixir: <span id="elixir">0</span> • Coins: <span id="coins">0</span></div>
+      <div id="timer">2:00</div>
+      <div class="right-info">AI Towers: <span id="ai-towers">3</span></div>
+    </header>
+    <div id="canvas-wrap">
+      <canvas id="bg-canvas"></canvas>
+      <canvas id="board" width="960" height="600"></canvas>
+      <canvas id="fx" width="960" height="600"></canvas>
+    </div>
+    <div id="hud">
+      <div id="cards"></div>
+      <div id="controls">
+        <button id="restart">Restart</button>
+        <button id="backMenu">Menu</button>
+      </div>
+    </div>
+    <div id="message" class="hidden"></div>
+  </div>
+
+  <div id="shop" class="screen modal hidden">
+    <div class="modal-content">
+      <h3>Card Shop</h3>
+      <div id="shop-cards"></div>
+      <div style="margin-top:12px"><button id="closeShop">Close</button></div>
+    </div>
+  </div>
+
+  <div id="help" class="screen modal hidden">
+    <div class="modal-content">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Tap a card to select it, then tap a lane in the bottom half to deploy.</li>
+        <li>Elixir regenerates — stronger cards cost more.</li>
+        <li>Destroy the enemy towers to win. Earn coins to unlock cards.</li>
+      </ul>
+      <div style="margin-top:12px"><button id="closeHelp">Close</button></div>
+    </div>
+  </div>
+
+  <script src="game_v3.js"></script>
+</body>
+</html>
